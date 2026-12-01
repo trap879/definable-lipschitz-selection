@@ -1,0 +1,61 @@
+# DefinableSelector
+
+A Lean 4 / Mathlib formalization of two results on definable Lipschitz selection for convex-valued maps:
+
+1. **An answer to a question of Aschenbrenner and Thamrongthanyalak** (*Whitney's extension problem in o-minimal structures*, Rev. Mat. Iberoam. 35 (2019), remark after Corollary 4.4). Every definable map that is Lipschitz for the Hausdorff metric, into the nonempty closed bounded convex definable subsets of R^m, has a definable Lipschitz selection. The selector is an explicit recursion through central coordinate sections, with constant at most 5·7^(m−1). It works in every o-minimal expansion of an ordered field.
+2. **A definable selector with polynomial constant** at most 10^19·m^21. It is definable in every expansion of the real field, and it transfers to semialgebraic families over every real closed field.
+
+The development also contains a formal proof of Tarski's quantifier elimination for real closed fields.
+
+## How this was made
+
+The mathematics, the Lean code and the accompanying papers were produced by AI systems: Claude (Anthropic), GPT models (OpenAI) and Gemini (Google). They worked under the direction of Dilan Pocesta, who is not a specialist in this area. Lean checks the theorems. A human expert has not reviewed whether the formal statements match the intended mathematics. Corrections and comments are welcome as issues.
+
+## Build and check
+
+Toolchain `leanprover/lean4:v4.16.0`, Mathlib `v4.16.0`. The development has 97 files and about 49,000 lines.
+
+```sh
+lake exe cache get
+lake build
+lake env lean DefinableSelector/VerifyAxioms.lean       # prints the axioms of 473 declarations
+lake env lean DefinableSelector/VerifySteinerFree.lean  # the polynomial selector uses no integral
+```
+
+Every audited declaration depends only on `propext`, `Classical.choice` and `Quot.sound`. No declaration uses `sorry`.
+
+## Main declarations
+
+| Statement | Declaration |
+|---|---|
+| The selector selects a point, over ℝ^m | `selector_mem` |
+| Lipschitz bound `C_m(θ)` | `selector_lipschitz` |
+| `C_m(2/3) ≤ 5·7^(m−1)`, `C_m(1/2) ≤ 3·9^(m−1)` | `C_rec_twothirds_le`, `C_rec_half_le` |
+| Euclidean constant `√m·C_m(θ)` | `selector_euclidean_lipschitz` |
+| Definability in every expansion of the real field | `theorem_2_1_real_definable`, `selector_graph_definable` |
+| Coordinate extrema in definably complete fields | `dcSectionCompactness` |
+| Every o-minimal expansion of an ordered field | `theorem_2_1_oMinimal` |
+| Tarski's quantifier elimination; real closed fields are o-minimal | `Tarski.tarski_qe`, `Tarski.isOMinimal_rcf` |
+| Semialgebraic families over every real closed field | `theorem_2_1_rcf` |
+| Polynomial selector, constant ≤ 10^19·m^21 | `DesignSelector.steinerFree_selector`, `DesignSelector.Cpoly_le` |
+| The polynomial selector is definable | `QselDefinable.steinerFree_selector_definable` |
+| Polynomial selector over every real closed field | `QselTransfer.qsel_rcf` |
+
+## Names left over from working drafts
+
+The code is published exactly as it was checked, so some comments and names refer to working drafts:
+
+- `DEFINABLE_HAUSDORFF_LIPSCHITZ_SELECTION_r02.md`, "the `r02` selector" and `r02_…` names mean the coordinate-section selector of result 1.
+- "Theorem 2.1" is the main theorem of result 1.
+- "The program note" and its numbered sections and appendices mean the working notes behind result 2.
+- `Finite_Definable_Convex_Selectors_r03.pdf` is an unreleased draft.
+
+The following side results are not used by either main result:
+
+- `Obstructions.lean` and `Phase3Obstructions.lean`: lower bounds and counterexamples.
+- `PlanarAndDeep.lean`: a planar selector with constant tending to 4/π.
+- The frame-aligned modules (`FrameAlignedSetup`, `FrameAlignedTheorem4`): a selector with constant 27√m + 6 on bodies aligned with a fixed frame.
+
+## License
+
+Apache License 2.0, the same license as Mathlib.
