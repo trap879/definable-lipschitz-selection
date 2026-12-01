@@ -461,7 +461,6 @@ theorem selector_family_lipschitz {X : Type*} {m : ℕ} (hm : 1 ≤ m)
 #print axioms DefinableSelector.QselTransfer.definesField_orderedRing
 #print axioms DefinableSelector.QselTransfer.qsel_rcf
 #print axioms DefinableSelector.RealDefinability.theorem_2_1_field_definable
-#print axioms DefinableSelector.RealDefinability.selector_graph_definable
 #print axioms DefinableSelector.OMinimal.Polytope.convexHull_inter_hyperplane
 #print axioms DefinableSelector.OMinimal.Polytope.isPolytope_projSection
 #print axioms DefinableSelector.OMinimal.Polytope.theorem_2_1_polytopes
@@ -549,5 +548,73 @@ theorem selector_family_lipschitz {X : Type*} {m : ℕ} (hm : 1 ≤ m)
 #print axioms DefinableSelector.Tarski.isOMinimal_rcf
 #print axioms DefinableSelector.OMinimal.DefComplete.definablyComplete_rcf
 #print axioms DefinableSelector.OMinimal.DefComplete.theorem_2_1_rcf
+
+
+/-! ### Further declarations cited in the papers -/
+
+#print axioms DefinableSelector.OMinimal.DefComplete.dcSectionCompactness
+#print axioms DefinableSelector.PolyBounds.proxAT_le
+#print axioms DefinableSelector.PolyBounds.lipBT_le
+#print axioms DefinableSelector.PolyBounds.c1F_le
+#print axioms DefinableSelector.PolyBounds.r1F_le
+#print axioms DefinableSelector.PolyBounds.r2F_le
+#print axioms DefinableSelector.PolyBounds.thetaF_le_G
+#print axioms DefinableSelector.PolyBounds.alphaF_le_G
+#print axioms DefinableSelector.PolyBounds.W_le_G
+#print axioms DefinableSelector.PolyBounds.W'_le_G
+#print axioms DefinableSelector.PolyBounds.cq_le_G
+#print axioms DefinableSelector.PolyBounds.eD_eq
+#print axioms DefinableSelector.RationalDesigns.RationalDesign.eval_translate
+#print axioms DefinableSelector.RationalDesigns.RationalDesign.eval_singleton
+#print axioms DefinableSelector.RationalDesigns.RationalDesign.eval_lipschitz
+#print axioms DefinableSelector.LevelPoly.frequently_rat
+#print axioms DefinableSelector.GaussianSteiner.steinerConst_le_sqrt
+#print axioms DefinableSelector.LevelClass.rhoSeq_lip
+#print axioms DefinableSelector.LevelClass.rhoSeq_translate
+#print axioms DefinableSelector.DesignSelector.LipTail_mono
+#print axioms DefinableSelector.ConeFramePair.PairTilt.int_FF
+#print axioms DefinableSelector.ConeFramePair.PairTilt.int_EF
+#print axioms DefinableSelector.ConeFramePair.PairTilt.int_EE
+#print axioms DefinableSelector.ConeFramePair.PairTilt.int_FE
+#print axioms DefinableSelector.GapFrameLipschitz.base_transfer
+#print axioms DefinableSelector.GapFrameLipschitz.thin_transfer
+#print axioms DefinableSelector.GapSelectorTheorem.lipBT_homog
+#print axioms DefinableSelector.GapSelectorLipschitz.member_tail_norm
+#print axioms DefinableSelector.GapSelectorLipschitz.member_tail_prox
+#print axioms DefinableSelector.GlueLipschitz.cutW_pos
+#print axioms DefinableSelector.GlueLipschitz.cutW_lt_one
+#print axioms DefinableSelector.GlueLipschitz.wt_nonneg
+#print axioms DefinableSelector.GlueLipschitz.prod_lip
+#print axioms DefinableSelector.DesignSelector.stepCls_mono
+#print axioms DefinableSelector.DesignSelector.sand_mono
+#print axioms DefinableSelector.FlatFrame.sand_mono
+#print axioms DefinableSelector.DesignSelector.lipTail_ref
+#print axioms DefinableSelector.DesignSelector.lt_one_of_rest
+#print axioms DefinableSelector.LevelSelector.gam_succ_le
+#print axioms DefinableSelector.DesignSelector.gam_anti
+#print axioms DefinableSelector.DesignSelector.gam_le_of_le
+#print axioms DefinableSelector.DesignSelector.gam_le_eighth
+#print axioms DefinableSelector.DesignSelector.Aseq_mono
+#print axioms DefinableSelector.DesignSelector.Aseq_ge
+#print axioms DefinableSelector.DesignSelector.Aseq_half
+#print axioms DefinableSelector.DesignSelector.Pseq_pos
+#print axioms DefinableSelector.DesignSelector.Pseq_mono
+#print axioms DefinableSelector.DesignSelector.Cpoly_nonneg
+#print axioms DefinableSelector.DesignSelector.Cpoly_mono
+#print axioms DefinableSelector.DesignSelector.Cpoly_step
+#print axioms DefinableSelector.DesignSelector.cref_le
+#print axioms DefinableSelector.DesignSelector.one_add_inv_pow_le
+#print axioms DefinableSelector.WidthDefinable.dconst_rat
+#print axioms DefinableSelector.WidthDefinable.DConst.add
+#print axioms DefinableSelector.WidthDefinable.DConst.mul
+#print axioms DefinableSelector.WidthDefinable.DConst.div
+#print axioms DefinableSelector.WidthDefinable.DConst.max
+#print axioms DefinableSelector.StepFamilies.DConst.sqrt
+#print axioms DefinableSelector.StepFamilies.dfn_eval
+#print axioms DefinableSelector.WidthDefinable.dfn_supp_at
+#print axioms DefinableSelector.QselDefinable.dfn_wt
+#print axioms DefinableSelector.QselTransfer.dfamC_famCC
+#print axioms DefinableSelector.DesignSelector.Qsel
+#print axioms DefinableSelector.OMinimal.selectorR
 
 end DefinableSelector
